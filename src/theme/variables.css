@@ -1,2 +1,102 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+:root {
+  --ion-color-primary: #4f46e5;
+  --ion-color-primary-rgb: 79, 70, 229;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #463eca;
+  --ion-color-primary-tint: #6159e8;
+
+  --ion-color-secondary: #7c3aed;
+  --ion-color-secondary-rgb: 124, 58, 237;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #6d33d1;
+  --ion-color-secondary-tint: #894eef;
+
+  --ion-background-color: #eef2ff;
+  --ion-background-color-rgb: 238, 242, 255;
+  --ion-text-color: #0f172a;
+  --ion-text-color-rgb: 15, 23, 42;
+  --ion-card-background: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #6366f1;
+    --ion-color-primary-rgb: 99, 102, 241;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #575ad4;
+    --ion-color-primary-tint: #7375f2;
+
+    --ion-background-color: #0b1120;
+    --ion-background-color-rgb: 11, 17, 32;
+    --ion-text-color: #f8fafc;
+    --ion-text-color-rgb: 248, 250, 252;
+    --ion-card-background: #1e293b;
+    --ion-item-background: #1e293b;
+    --ion-toolbar-background: #131c31;
+  }
+}
+
+/* Globalne tło całej aplikacji i komponentów Ionica */
+body,
+ion-app,
+ion-content,
+ion-menu ion-content {
+  --background: var(--ion-background-color);
+  background-color: var(--ion-background-color);
+}
+
+/* Globalne pomocnicze klasy layoutu dla całej aplikacji */
+.app-container {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.app-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ion-color-medium, #64748b);
+  margin: 0 0 10px 6px;
+}
+
+.app-card {
+  margin: 0;
+  border-radius: 22px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.app-list {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.app-list ion-item {
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 64px;
+}
+
+ion-toolbar {
+  --border-width: 0 0 1px 0;
+  --border-color: rgba(148, 163, 184, 0.18);
+}
+
+ion-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
