@@ -13,16 +13,15 @@ import {
   IonLabel,
   IonMenuToggle,
   IonSplitPane,
-  IonAvatar,
 } from '@ionic/vue';
-import { homeOutline, personOutline, documentTextOutline } from 'ionicons/icons';
+import {  personOutline, documentTextOutline } from 'ionicons/icons';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
 
 const menuItems = [
+  { title: 'Wydarzenia', routeName: 'events', to: { name: 'events', params: { id: 1 } }, icon: documentTextOutline },
   { title: 'Profil', routeName: 'profile', to: { name: 'profile', params: { id: 1 } }, icon: personOutline },
-  { title: 'Wydarzenia', routeName: 'post', to: { name: 'post', params: { id: 1 } }, icon: documentTextOutline },
 ];
 </script>
 
@@ -62,23 +61,30 @@ const menuItems = [
 </template>
 
 <style scoped>
+.menu-toolbar {
+  --background: var(--app-sidebar-bg, #0f1521);
+  --border-color: #1f2b3d;
+}
+
 .menu-user-box {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px;
   margin-bottom: 16px;
-  border-radius: 16px;
-  background: rgba(var(--ion-color-primary-rgb), 0.08);
+  border-radius: 12px;
+  background: var(--app-surface-card, #182230);
+  border: var(--app-border, 1px solid #253347);
 }
 
 .menu-avatar {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-secondary));
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3366d6, #4f86f7);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -90,32 +96,44 @@ const menuItems = [
 }
 
 .menu-user-info strong {
-  font-size: 0.95rem;
-  color: var(--ion-text-color);
+  font-size: 0.92rem;
+  color: #f8fafc;
 }
 
 .menu-user-info span {
-  font-size: 0.75rem;
-  color: var(--ion-color-medium);
+  font-size: 0.74rem;
+  color: #8c9db5;
 }
 
 .menu-list {
   background: transparent;
+  padding: 0;
 }
 
 .menu-item {
-  --border-radius: 12px;
+  --border-radius: 10px;
   --background: transparent;
+  --background-hover: rgba(255, 255, 255, 0.05);
+  --color: #94a3b8;
+  --min-height: 44px;
   margin-bottom: 4px;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
+.menu-item ion-icon {
+  font-size: 19px;
+  color: #7c8ea8;
+}
+
+/* Aktywny element menu — solidny niebieski pill jak "Pulpit" w Opernest */
 .menu-item.selected-item {
-  --background: rgba(var(--ion-color-primary-rgb), 0.12);
-  --color: var(--ion-color-primary);
+  --background: var(--app-accent-blue, #3366d6);
+  --color: #ffffff;
+  font-weight: 700;
 }
 
 .menu-item.selected-item ion-icon {
-  color: var(--ion-color-primary);
+  color: #ffffff;
 }
 </style>
