@@ -23,7 +23,7 @@ watch(
   () => route.params.id,
   (newId) => {
     if (newId !== undefined) {
-      store.getCurrentEventById(Number(newId));
+      store.getEventById(Number(newId));
     }
   },
   { immediate: true }
