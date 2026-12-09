@@ -1,10 +1,11 @@
-import { mount, flushPromises } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+
 import DateRangeCalendar from '@/components/DateRangeCalendar.vue';
-import EventBrowserPage from '@/views/EventBrowserPage.vue';
-import { ApiEventRepository } from '@/repository/ApiEventRepository';
 import db from '@/data/db.json';
+import { ApiEventRepository } from '@/repository/ApiEventRepository';
+import EventBrowserPage from '@/views/EventBrowserPage.vue';
 
 function mockFetchFromDb() {
   return vi.fn(async (input: RequestInfo | URL) => {
@@ -13,9 +14,7 @@ function mockFetchFromDb() {
 
     if (parsed.pathname === '/events') {
       const eventType = parsed.searchParams.get('eventType');
-      const data = eventType
-        ? db.events.filter((e) => e.eventType === eventType)
-        : db.events;
+      const data = eventType ? db.events.filter((e) => e.eventType === eventType) : db.events;
       return new Response(JSON.stringify(data), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -123,7 +122,7 @@ describe('DateRangeCalendar.vue', () => {
 
   test('navigating months with < arrow persists chosen month without resetting', async () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 11, 4)); // 4 grudnia 2026
+    vi.setSystemTime(new Date(2026, 11, 4));
 
     const wrapper = mount(DateRangeCalendar, {
       global: { stubs: { 'ion-icon': true } },
@@ -154,9 +153,7 @@ describe('DateRangeCalendar.vue', () => {
 
     expect(wrapper.find('.month-title-btn').text()).toBe('Październik 2026');
 
-    const wholeMonthBtn = wrapper
-      .findAll('.preset-chip')
-      .find((b) => b.text().includes('Cały miesiąc'));
+    const wholeMonthBtn = wrapper.findAll('.preset-chip').find((b) => b.text().includes('Cały miesiąc'));
     await wholeMonthBtn!.trigger('click');
 
     expect(wrapper.find('.summary-subtitle').text()).toBe('Zakres: 01.10.2026 – 31.10.2026');
@@ -171,8 +168,6 @@ describe('DateRangeCalendar.vue', () => {
       global: { stubs: { 'ion-icon': true } },
     });
 
-    // Click 21.10.2026 when startDate was already set -> starts fresh single-day pick if range,
-    // or let's clear first then click 21.10.2026
     await wrapper.find('.modal-btn-ghost').trigger('click');
     await wrapper.find('[data-date="2026-10-21"]').trigger('click');
     await wrapper.find('.modal-btn-primary').trigger('click');
@@ -186,7 +181,6 @@ describe('DateRangeCalendar.vue', () => {
       global: { stubs: { 'ion-icon': true } },
     });
 
-    // Navigate to October 2026 via month picker
     await wrapper.find('.month-title-btn').trigger('click');
     await wrapper
       .findAll('.month-cell')
@@ -230,12 +224,10 @@ describe('EventBrowserPage.vue filtering integration', () => {
     await flushPromises();
     expect(wrapper.find('.filters-count').text()).toBe('8 pozycji');
 
-    // Open date modal
     await wrapper.find('.date-trigger-btn').trigger('click');
     const calendar = wrapper.findComponent(DateRangeCalendar);
     expect(calendar.exists()).toBe(true);
 
-    // Switch to October 2026 and click Cały miesiąc + Zastosuj
     await calendar.find('[aria-label="Poprzedni miesiąc"]').trigger('click');
     await calendar.find('[aria-label="Poprzedni miesiąc"]').trigger('click');
     await calendar
@@ -246,18 +238,12 @@ describe('EventBrowserPage.vue filtering integration', () => {
 
     await flushPromises();
     expect(wrapper.find('.filters-count').text()).toBe('3 pozycji');
-    expect(wrapper.findAll('.event-stub').map((n) => n.text())).toEqual([
-      'HappySad',
-      'Dżem',
-      'Szalone nożyczki',
-    ]);
+    expect(wrapper.findAll('.event-stub').map((n) => n.text())).toEqual(['HappySad', 'Dżem', 'Szalone nożyczki']);
 
-    // Filter by city Warszawa -> 1 event in October (HappySad)
     await wrapper.find('select').setValue('Warszawa');
     await flushPromises();
     expect(wrapper.find('.filters-count').text()).toBe('1 pozycji');
 
-    // Switch back to "Wszystkie miasta" (empty string "") -> back to 3 October events
     await wrapper.find('select').setValue('');
     await flushPromises();
     expect(wrapper.find('.filters-count').text()).toBe('3 pozycji');

@@ -66,7 +66,7 @@ const isMonthPickerOpen = ref(false);
 
 const draftStart = ref<string | undefined>(props.startDate);
 const draftEnd = ref<string | undefined>(
-  props.endDate && props.endDate !== props.startDate ? props.endDate : undefined
+  props.endDate && props.endDate !== props.startDate ? props.endDate : undefined,
 );
 
 watch(
@@ -79,7 +79,7 @@ watch(
       viewYear.value = parsed.year;
       viewMonth.value = parsed.month;
     }
-  }
+  },
 );
 
 const todayIso = computed(() => toIso(today.getFullYear(), today.getMonth(), today.getDate()));
@@ -97,7 +97,7 @@ const calendarCells = computed<CalendarCell[]>(() => {
   const year = viewYear.value;
   const month = viewMonth.value;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7; // 0 = Pn .. 6 = Nd
+  const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
 
   const prevMonthIndex = month === 0 ? 11 : month - 1;
   const prevMonthYear = month === 0 ? year - 1 : year;
@@ -237,7 +237,7 @@ function clearDraft() {
 function applySelection() {
   emit('apply', {
     dateFrom: draftStart.value,
-    dateTo: draftStart.value ? draftEnd.value ?? draftStart.value : undefined,
+    dateTo: draftStart.value ? (draftEnd.value ?? draftStart.value) : undefined,
   });
 }
 
@@ -266,7 +266,6 @@ const toBoxLabel = computed(() => {
       </button>
     </div>
 
-    <!-- Podgląd Od / Do -->
     <div class="range-pills">
       <div class="range-pill" :class="{ 'range-pill-active': Boolean(draftStart) }">
         <span class="range-pill-label">Od</span>
@@ -278,17 +277,13 @@ const toBoxLabel = computed(() => {
       </div>
     </div>
 
-    <!-- Szybkie skróty -->
     <div class="presets-row">
       <button type="button" class="preset-chip" @click="applyPresetDays(0)">Dziś</button>
       <button type="button" class="preset-chip" @click="applyPresetDays(7)">7 dni</button>
-      <button type="button" class="preset-chip preset-chip-accent" @click="selectWholeViewedMonth">
-        Cały miesiąc
-      </button>
+      <button type="button" class="preset-chip preset-chip-accent" @click="selectWholeViewedMonth">Cały miesiąc</button>
       <button type="button" class="preset-chip" @click="clearDraft">Dowolna</button>
     </div>
 
-    <!-- Własny kalendarz (Dark Navy / Coral) -->
     <div class="calendar-card">
       <div class="calendar-nav">
         <button
@@ -300,11 +295,7 @@ const toBoxLabel = computed(() => {
           <ion-icon :icon="chevronBackOutline"></ion-icon>
         </button>
 
-        <button
-          type="button"
-          class="month-title-btn"
-          @click="isMonthPickerOpen = !isMonthPickerOpen"
-        >
+        <button type="button" class="month-title-btn" @click="isMonthPickerOpen = !isMonthPickerOpen">
           <span>{{ isMonthPickerOpen ? viewYear : viewedMonthTitle }}</span>
           <ion-icon
             :icon="chevronDownOutline"
@@ -323,7 +314,6 @@ const toBoxLabel = computed(() => {
         </button>
       </div>
 
-      <!-- Widok wyboru miesiąca -->
       <div v-if="isMonthPickerOpen" class="months-grid">
         <button
           v-for="(label, idx) in MONTHS_SHORT"
@@ -337,7 +327,6 @@ const toBoxLabel = computed(() => {
         </button>
       </div>
 
-      <!-- Widok dni miesiąca -->
       <template v-else>
         <div class="weekdays-row">
           <span v-for="day in WEEKDAYS" :key="day" class="weekday-label">{{ day }}</span>
@@ -471,7 +460,9 @@ const toBoxLabel = computed(() => {
   font-size: 0.71rem;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .preset-chip:hover {
@@ -609,7 +600,9 @@ const toBoxLabel = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
 }
 
 .day-cell:hover {

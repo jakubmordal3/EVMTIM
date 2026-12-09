@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import {
-  documentTextOutline,
-  locationOutline,
-  mailOutline,
-  checkmarkCircleOutline,
-  ticketOutline,
-} from 'ionicons/icons';
+import { checkmarkCircleOutline, locationOutline, mailOutline, ticketOutline } from 'ionicons/icons';
 </script>
 
 <template>
@@ -21,7 +15,6 @@ import {
 
     <ion-content class="ion-padding" :fullscreen="true">
       <div class="app-container">
-        <!-- 1. Główna karta profilu i statystyk -->
         <ion-card class="app-card profile-card">
           <div class="profile-banner">
             <span class="account-badge">
@@ -49,7 +42,6 @@ import {
               </div>
             </div>
 
-            <!-- Pasek statystyk KPI (identyczny styl jak w EventDetailsPage) -->
             <div class="stats-grid">
               <div class="stat-item">
                 <span class="stat-label">Wydarzenia</span>
@@ -69,7 +61,6 @@ import {
           </ion-card-content>
         </ion-card>
 
-        <!-- 2. Szybki skrót: Twoje zamówienia / bilety -->
         <div>
           <h4 class="app-section-title">Bilety i aktywność</h4>
           <ion-list class="app-list">
@@ -85,7 +76,6 @@ import {
           </ion-list>
         </div>
 
-        <!-- 3. Dane profilu / Informacje (spójne kafelki jak w EventDetailsPage) -->
         <div>
           <h4 class="app-section-title">Informacje o koncie</h4>
           <ion-list class="app-list">
@@ -210,7 +200,6 @@ import {
   margin: 2px 0 0;
 }
 
-/* Pasek KPI ujednolicony z EventDetailsPage */
 .stats-grid {
   width: 100%;
   display: flex;
@@ -255,7 +244,6 @@ import {
   background: #253347;
 }
 
-/* Kafelki ikon ujednolicone z EventDetailsPage */
 .tile-icon {
   width: 40px;
   height: 40px;

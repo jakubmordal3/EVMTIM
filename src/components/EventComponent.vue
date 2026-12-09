@@ -1,16 +1,14 @@
 <script setup lang="ts">
+import { ref } from 'vue';
 import {
-  timeOutline,
-  starOutline,
   arrowForwardOutline,
-  shareSocialOutline,
-  locationOutline,
   checkmarkOutline,
+  locationOutline,
+  shareSocialOutline,
+  starOutline,
+  timeOutline,
 } from 'ionicons/icons';
-import { computed, ref } from 'vue';
-import { useEventStore } from '@/stores/eventStore';
 import type { Event } from '@/types/Event';
-const store = useEventStore();
 
 const props = defineProps<{
   event: Event;
@@ -63,7 +61,6 @@ async function copyLink() {
           <ion-icon slot="end" :icon="arrowForwardOutline"></ion-icon>
         </ion-button>
 
-        <!-- Pasek reakcji -->
         <div class="reactions-bar">
           <ion-button fill="clear" size="small" color="danger">
             <ion-icon slot="start" :icon="starOutline"></ion-icon>

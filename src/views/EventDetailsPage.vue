@@ -18,7 +18,6 @@ const route = useRoute();
 const store = useEventStore();
 const { currentEvent: event } = storeToRefs(store);
 
-// Ładuje wydarzenie po wejściu oraz przy każdej zmianie :id w adresie URL
 watch(
   () => route.params.id,
   (newId) => {
@@ -26,7 +25,7 @@ watch(
       store.getEventById(Number(newId));
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const availablePlaces = computed(() => {
@@ -55,16 +54,12 @@ const isSoldOut = computed(() => availablePlaces.value === 0);
 
     <ion-content class="ion-padding" :fullscreen="true">
       <div v-if="event" class="app-container">
-        <!-- Główna karta szczegółów wydarzenia -->
         <ion-card class="app-card post-card details-card">
           <div class="post-cover details-cover">
             <img :src="event.img" :alt="event.venue.name" class="post-cover-img" />
             <div class="cover-badges-row">
               <span class="cover-badge">{{ event.eventType }}</span>
-              <span
-                class="status-badge"
-                :class="isSoldOut ? 'status-soldout' : 'status-available'"
-              >
+              <span class="status-badge" :class="isSoldOut ? 'status-soldout' : 'status-available'">
                 <ion-icon :icon="isSoldOut ? alertCircleOutline : checkmarkCircleOutline"></ion-icon>
                 {{ isSoldOut ? 'Wyprzedane' : `Wolne miejsca: ${availablePlaces}` }}
               </span>
@@ -79,13 +74,11 @@ const isSoldOut = computed(() => availablePlaces.value === 0);
           </ion-card-header>
 
           <ion-card-content class="post-body details-body">
-            <!-- Opis wydarzenia -->
             <div class="description-box">
               <h4 class="box-subtitle">Opis wydarzenia</h4>
               <p>{{ event.description }}</p>
             </div>
 
-            <!-- Siatka szczegółowych informacji (Data, Miasto, Obiekt) -->
             <div class="info-grid">
               <div class="info-tile">
                 <div class="tile-icon">
@@ -119,7 +112,6 @@ const isSoldOut = computed(() => availablePlaces.value === 0);
               </div>
             </div>
 
-            <!-- Sekcja puli miejsc i zapełnienia obiektu -->
             <div class="capacity-panel">
               <div class="capacity-header">
                 <div class="capacity-title">
@@ -157,14 +149,7 @@ const isSoldOut = computed(() => availablePlaces.value === 0);
               </div>
             </div>
 
-            <!-- Przycisk zakupu biletu -->
-            <ion-button
-              expand="block"
-              shape="round"
-              size="large"
-              class="cta-btn"
-              :disabled="isSoldOut"
-            >
+            <ion-button expand="block" shape="round" size="large" class="cta-btn" :disabled="isSoldOut">
               <ion-icon slot="start" :icon="ticketOutline"></ion-icon>
               {{ isSoldOut ? 'Brak wolnych biletów' : 'Kup bilet na wydarzenie' }}
             </ion-button>
@@ -315,7 +300,6 @@ const isSoldOut = computed(() => availablePlaces.value === 0);
   margin-top: 2px;
 }
 
-/* Panel zapełnienia miejsc */
 .capacity-panel {
   padding: 16px;
   border-radius: 12px;

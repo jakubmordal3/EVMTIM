@@ -1,12 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import {
-  calendarOutline,
-  closeOutline,
-  locationOutline,
-  funnelOutline,
-  refreshOutline,
-} from 'ionicons/icons';
+import { calendarOutline, closeOutline, locationOutline, funnelOutline, refreshOutline } from 'ionicons/icons';
 import DateRangeCalendar from '@/components/DateRangeCalendar.vue';
 import EventComponent from '@/components/EventComponent.vue';
 import { useEventStore } from '@/stores/eventStore';
@@ -16,9 +10,18 @@ const store = useEventStore();
 const activeFilter = ref<EventFilter>({
   location: '',
 });
+const isDateModalOpen = ref(false);
 
 const events = computed(() => store.events);
-const isDateModalOpen = ref(false);
+const dateButtonLabel = computed(() => {
+  const { dateFrom, dateTo } = activeFilter.value;
+  if (!dateFrom) return 'Dowolna data';
+  if (!dateTo || dateFrom === dateTo) return formatPlDate(dateFrom);
+  return `${formatPlDate(dateFrom).slice(0, 5)} – ${formatPlDate(dateTo)}`;
+});
+const hasAnyFilter = computed(() =>
+  Boolean(activeFilter.value.eventType || activeFilter.value.location || activeFilter.value.dateFrom),
+);
 
 onMounted(() => {
   store.getAllEvents();
@@ -28,7 +31,6 @@ onMounted(() => {
 
 watch(activeFilter, (newFilters) => store.getEventsByFilter(newFilters), { deep: true });
 
-// Formatowanie ISO "2026-10-21" -> "21.10.2026"
 function formatPlDate(iso?: string): string {
   if (!iso) return '';
   const [y, m, d] = iso.slice(0, 10).split('-');
@@ -54,17 +56,6 @@ function resetAllFilters() {
     dateTo: undefined,
   };
 }
-
-const dateButtonLabel = computed(() => {
-  const { dateFrom, dateTo } = activeFilter.value;
-  if (!dateFrom) return 'Dowolna data';
-  if (!dateTo || dateFrom === dateTo) return formatPlDate(dateFrom);
-  return `${formatPlDate(dateFrom).slice(0, 5)} – ${formatPlDate(dateTo)}`;
-});
-
-const hasAnyFilter = computed(
-  () => Boolean(activeFilter.value.eventType || activeFilter.value.location || activeFilter.value.dateFrom)
-);
 </script>
 
 <template>
@@ -80,7 +71,6 @@ const hasAnyFilter = computed(
 
     <ion-content class="ion-padding" :fullscreen="true">
       <div class="app-container">
-        <!-- Karta filtrów (Dark Navy / Coral Theme) -->
         <ion-card class="app-card filters-card">
           <div class="filters-card-top">
             <div class="filters-badge">
@@ -89,12 +79,7 @@ const hasAnyFilter = computed(
             </div>
 
             <div class="top-right-meta">
-              <button
-                v-if="hasAnyFilter"
-                type="button"
-                class="reset-all-btn"
-                @click="resetAllFilters"
-              >
+              <button v-if="hasAnyFilter" type="button" class="reset-all-btn" @click="resetAllFilters">
                 <ion-icon :icon="refreshOutline"></ion-icon>
                 Wyczyść
               </button>
@@ -103,7 +88,6 @@ const hasAnyFilter = computed(
           </div>
 
           <div class="filters-card-body">
-            <!-- 1. Kategorie -->
             <div class="filters-row">
               <button
                 type="button"
@@ -126,13 +110,8 @@ const hasAnyFilter = computed(
               </button>
             </div>
 
-            <!-- 2. Miasto + Zakres dat / pojedyncza data -->
             <div class="secondary-filters-row">
-              <!-- Dropdown Miasto -->
-              <div
-                class="control-box"
-                :class="{ 'control-box-active': Boolean(activeFilter.location) }"
-              >
+              <div class="control-box" :class="{ 'control-box-active': Boolean(activeFilter.location) }">
                 <ion-icon :icon="locationOutline" class="control-icon"></ion-icon>
                 <ion-select
                   v-model="activeFilter.location"
@@ -147,7 +126,6 @@ const hasAnyFilter = computed(
                 </ion-select>
               </div>
 
-              <!-- Przycisk otwierający jedno okno kalendarza (1 data lub Od - Do) -->
               <div
                 class="control-box date-control-box"
                 :class="{ 'control-box-active': Boolean(activeFilter.dateFrom) }"
@@ -171,12 +149,7 @@ const hasAnyFilter = computed(
           </div>
         </ion-card>
 
-        <!-- Jedno okno kalendarza (obsługuje 1 datę lub zakres Od - Do) -->
-        <ion-modal
-          :is-open="isDateModalOpen"
-          class="date-picker-modal"
-          @didDismiss="isDateModalOpen = false"
-        >
+        <ion-modal :is-open="isDateModalOpen" class="date-picker-modal" @didDismiss="isDateModalOpen = false">
           <DateRangeCalendar
             v-if="isDateModalOpen"
             :start-date="activeFilter.dateFrom"
@@ -186,7 +159,6 @@ const hasAnyFilter = computed(
           />
         </ion-modal>
 
-        <!-- Lista wydarzeń lub pusty stan -->
         <template v-if="events.length > 0">
           <event-component v-for="e in events" :key="e.id" :event="e" />
         </template>
@@ -294,7 +266,10 @@ const hasAnyFilter = computed(
   user-select: none;
   white-space: nowrap;
   overflow: hidden;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .filter-pill:hover {
@@ -314,7 +289,6 @@ const hasAnyFilter = computed(
   color: #0f172a;
 }
 
-/* Drugi rząd: Miasto + Kalendarz */
 .secondary-filters-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -330,7 +304,9 @@ const hasAnyFilter = computed(
   border-radius: 10px;
   background: var(--app-surface-recessed, #121a26);
   border: 1px solid #253347;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
 }
 
 .control-box:hover {
@@ -402,7 +378,6 @@ const hasAnyFilter = computed(
   flex-shrink: 0;
 }
 
-/* Okno modala kalendarza */
 .date-picker-modal {
   --width: 92%;
   --max-width: 390px;
@@ -412,7 +387,6 @@ const hasAnyFilter = computed(
   --box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
 }
 
-/* Pusty stan */
 .empty-state-card {
   text-align: center;
 }

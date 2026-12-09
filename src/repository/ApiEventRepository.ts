@@ -1,7 +1,8 @@
 import type { EventRepository } from '@/repository/EventRepository';
-import type { Event } from '@/types/Event'
-import type { EventFilter } from "@/types/EventFilter";
-// import type { EventFilter } from '@/types/EventFilter';
+import type { Event } from '@/types/Event';
+import type { EventFilter } from '@/types/EventFilter';
+
+const apiUrl = 'http://localhost:3001';
 
 function toIsoDate(dateStr: string): string {
   const clean = dateStr.slice(0, 10);
@@ -12,8 +13,6 @@ function toIsoDate(dateStr: string): string {
   return clean;
 }
 
-const apiUrl = 'http://localhost:3001';
-
 export class ApiEventRepository implements EventRepository {
   async getAllEvents(): Promise<Event[]> {
     const result = await fetch(`${apiUrl}/events`);
@@ -22,6 +21,7 @@ export class ApiEventRepository implements EventRepository {
     }
     return result.json();
   }
+
   async getEventById(id: number): Promise<Event | null> {
     const result = await fetch(`${apiUrl}/events/${id}`);
     if (result.status === 404) return null;
@@ -30,27 +30,30 @@ export class ApiEventRepository implements EventRepository {
     }
     return result.json();
   }
+
   async getAllCities(): Promise<string[]> {
     const result = await this.getAllEvents();
-    const mappedCities = Array.from(new Set(result.map((e) => e.venue.city)));
-    return mappedCities;
+    return Array.from(new Set(result.map((e) => e.venue.city)));
   }
 
   async getAllEventTypes(): Promise<string[]> {
     const result = await this.getAllEvents();
-    const filterd = Array.from(new Set(result.map((e) => e.eventType)));
-    return filterd;
+    return Array.from(new Set(result.map((e) => e.eventType)));
   }
+
   async getEventByFilter(filter?: EventFilter): Promise<Event[]> {
     const params = new URLSearchParams();
     if (filter?.eventType) {
       params.append('eventType', filter.eventType);
     }
+
     const query = params.toString();
     const res = await fetch(query ? `${apiUrl}/events?${query}` : `${apiUrl}/events`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
     const events: Event[] = await res.json();
     if (!filter) return events;
+
     const search = filter.search?.trim().toLowerCase();
     const fromIso = filter.dateFrom ? toIsoDate(filter.dateFrom) : undefined;
     const toIso = filter.dateTo ? toIsoDate(filter.dateTo) : undefined;
@@ -73,4 +76,3 @@ export class ApiEventRepository implements EventRepository {
     });
   }
 }
-

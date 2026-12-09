@@ -14,7 +14,7 @@ import {
   IonMenuToggle,
   IonSplitPane,
 } from '@ionic/vue';
-import {  personOutline, documentTextOutline } from 'ionicons/icons';
+import { documentTextOutline, personOutline } from 'ionicons/icons';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
@@ -36,8 +36,6 @@ const menuItems = [
         </ion-header>
 
         <ion-content class="ion-padding">
-
-          <!-- Lista linków -->
           <ion-list lines="none" class="menu-list">
             <ion-menu-toggle :auto-hide="false" v-for="item in menuItems" :key="item.title">
               <ion-item
@@ -66,45 +64,6 @@ const menuItems = [
   --border-color: #1f2b3d;
 }
 
-.menu-user-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  margin-bottom: 16px;
-  border-radius: 12px;
-  background: var(--app-surface-card, #182230);
-  border: var(--app-border, 1px solid #253347);
-}
-
-.menu-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #3366d6, #4f86f7);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.88rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.menu-user-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.menu-user-info strong {
-  font-size: 0.92rem;
-  color: #f8fafc;
-}
-
-.menu-user-info span {
-  font-size: 0.74rem;
-  color: #8c9db5;
-}
-
 .menu-list {
   background: transparent;
   padding: 0;
@@ -126,7 +85,6 @@ const menuItems = [
   color: #7c8ea8;
 }
 
-/* Aktywny element menu — solidny niebieski pill jak "Pulpit" w Opernest */
 .menu-item.selected-item {
   --background: var(--app-accent-blue, #3366d6);
   --color: #ffffff;

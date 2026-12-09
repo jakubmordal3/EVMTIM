@@ -1,6 +1,5 @@
 import type { Venue } from '@/types/Venue';
 
-
 export interface Event {
   id: number;
   name: string;
